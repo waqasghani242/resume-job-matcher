@@ -1,4 +1,4 @@
-
+import re
 import streamlit as st
 from pypdf import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -11,6 +11,9 @@ SKILLS_LIST = [
     "fastapi", "flask", "power bi", "tableau", "linux",
 ]
 
+def has_skill(skill, text):
+    pattern = r"(?<![a-z0-9])" + re.escape(skill) + r"(?![a-z0-9])"
+    return re.search(pattern, text) is not None
 
 def read_pdf(file):
     reader = PdfReader(file)
@@ -32,8 +35,8 @@ def get_skills(resume, job):
     matched = []
     missing = []
     for skill in SKILLS_LIST:
-        if skill in job_lower:
-            if skill in resume_lower:
+        if has_skill(skill, job_lower):
+            if has_skill(skill, resume_lower):
                 matched.append(skill)
             else:
                 missing.append(skill)
