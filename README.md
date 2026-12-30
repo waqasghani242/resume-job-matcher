@@ -1,6 +1,8 @@
 
 # Resume vs Job Description Matcher
 
+![App screenshot](demo.png)
+
 A small Streamlit app that compares a resume (PDF) with a job description and shows:
 
 - an overall **match score**
